@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUG Legal Consult</title>
+<meta name="claude:search" content="Law firm website for STUG Legal Consult with a homepage, practice areas and a consultation booking form. Visitors fill in their details, upload case documents, choose services and book an appointment. Deep navy, yellow and white design with a scales of justice illustration. The form sends submissions to an n8n webhook URL set in a settings panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, assured, calm; a firm you trust with serious matters
+   IDEA: a brass plaque on a chambers door, yellow on deep navy, opening onto a clean white intake file
+   PICTURE: large scales of justice glowing in a yellow disc on navy
+   COLOUR and TYPE: navy (law), STUG yellow, white; DM Serif Display titles, Manrope body
+   LAYOUT: full-width navy hero, white service band, yellow process band, white one-column form, navy footer */
+:root{color-scheme:light dark;--navy:#0d1b2e;--navy2:#16294a;--y:#f5c400;--y2:#ffd94d;--bg:light-dark(#ffffff,#0a1524);--soft:light-dark(#f6f7f9,#111f36);--ink:light-dark(#0d1b2e,#eef2f8);--mut:light-dark(#4a5568,#a9b4c6);--line:light-dark(#dde2ea,#24375a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--y);cursor:pointer}
+.btn.pri{background:var(--y);color:var(--navy)}.btn.pri:hover{background:var(--y2)}
+.btn.ghost{background:transparent;color:#fff}.btn.ghost:hover{background:rgba(245,196,0,.12)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(245,196,0,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:400 22px "DM Serif Display",serif}
+.logo b{color:var(--y);font-weight:400}
+.links{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.links a{color:#dfe6f2;text-decoration:none;font-weight:600;font-size:15px}.links a:hover{color:var(--y)}
+.links .btn{min-height:42px;padding:0 18px;font-size:15px;color:var(--navy)}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5c400"/><path d="M20 9v20M12 29h16M11 14h18" stroke="#0d1b2e" stroke-width="2.4" stroke-linecap="round"/><path d="M11 14l-4 8h8zM29 14l-4 8h8z" fill="#0d1b2e"/></svg><span>STUG <b>Legal Consult</b></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a><a class="btn pri" href="#book">Book a consultation</a></div>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(1000px 500px at 80% 20%,#1d3560 0,transparent 60%),var(--navy);color:#fff;padding:clamp(48px,7vw,100px) max(5vw,18px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,66px)}
+.hero h1 span{color:var(--y)}
+.hero p{color:#cfd8e6;font-size:18px;max-width:34em;margin:20px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);color:#cfd8e6;font-size:15px}
+.facts strong{display:block;color:var(--y);font-size:17px}
+.art{aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+.art svg{width:100%;height:100%}
+.sway{transform-origin:260px 150px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:380px;order:-1}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Clear legal advice when the <span>stakes are high</span></h1>
+    <p>STUG Legal Consult guides individuals and families through criminal, felony, murder and property matters. Tell us about your case, share your documents, and book a consultation online or in person.</p>
+    <div class="cta"><a class="btn pri" href="#book">Book a consultation</a><a class="btn ghost" href="#services">Our services</a></div>
+    <div class="facts"><div><strong>Online or in person</strong>Choose how we meet</div><div><strong>Confidential</strong>Your details stay private</div><div><strong>Team-based</strong>1 to 5 lawyers per case</div></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+      <defs>
+        <radialGradient id="sun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe066"/><stop offset=".7" stop-color="#f5c400"/><stop offset="1" stop-color="#d9a800"/></radialGradient>
+        <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#fff6cc"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf5"/></linearGradient>
+      </defs>
+      <circle cx="260" cy="250" r="220" fill="url(#sun)"/>
+      <circle cx="260" cy="250" r="220" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="260" cy="250" r="190" fill="none" stroke="#0d1b2e" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 10"/>
+      <ellipse cx="260" cy="455" rx="120" ry="14" fill="#0d1b2e" opacity=".25"/>
+      <rect x="180" y="420" width="160" height="26" rx="6" fill="#0d1b2e"/>
+      <rect x="208" y="398" width="104" height="26" rx="6" fill="#16294a"/>
+      <rect x="250" y="150" width="20" height="252" rx="6" fill="#0d1b2e"/>
+      <rect x="250" y="150" width="6" height="252" fill="#2a4372"/>
+      <circle cx="260" cy="132" r="22" fill="#0d1b2e"/><circle cx="254" cy="126" r="7" fill="#2a4372"/>
+      <g class="sway">
+        <rect x="100" y="144" width="320" height="14" rx="7" fill="#0d1b2e"/>
+        <g>
+          <path d="M120 158 L80 290 M120 158 L160 290" stroke="#0d1b2e" stroke-width="3"/>
+          <path d="M66 290 h108 a54 30 0 0 1 -108 0z" fill="url(#brass)" stroke="#0d1b2e" stroke-width="4"/>
+        </g>
+        <g>
+          <path d="M400 158 L360 290 M400 158 L440 290" stroke="#0d1b2e" stroke-width="3"/>
+          <path d="M346 290 h108 a54 30 0 0 1 -108 0z" fill="url(#brass)" stroke="#0d1b2e" stroke-width="4"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:36px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0;color:var(--mut)}
+.lead{color:var(--mut);max-width:40em;font-size:17px;margin:14px 0 0}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2>Practice areas</h2>
+  <p class="lead">Every matter is reviewed by a lawyer before your consultation, so the time you spend with us goes straight to your options and next steps.</p>
+  <div class="svc">
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c400" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Criminal cases</h3><p>Defence from arrest and charge through hearings, bail and trial.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c400" stroke-width="2"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg></div><h3>Murder cases</h3><p>Careful, discreet representation for the most serious charges.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c400" stroke-width="2"><path d="M7 3h10v4H7zM5 7h14v14H5zM9 12h6M9 16h4"/></svg></div><h3>Felony cases</h3><p>Strategy, evidence review and negotiation on serious offences.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c400" stroke-width="2"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></div><h3>Property cases</h3><p>Disputes over ownership, land, tenancy, boundaries and inheritance.</p></div>
+  </div>
+</div></section>
+
+<style>
+.proc{background:var(--y);color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:32px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;font-weight:500}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--navy);margin-bottom:14px;box-shadow:0 0 0 6px rgba(13,27,46,.15)}
+</style>
+<section class="band proc" id="process"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><div class="dot"></div><h3>Tell us about your case</h3><p>Complete the consultation form and attach any documents you already have.</p></div>
+    <div class="step"><div class="dot"></div><h3>We review it</h3><p>Our team checks the details and matches you with the right lawyers.</p></div>
+    <div class="step"><div class="dot"></div><h3>Meet your lawyers</h3><p>Attend your consultation online or in person at the time you picked.</p></div>
+  </div>
+</div></section>
+
+<style>
+.formband{background:var(--soft)}
+.fwrap{max-width:760px;margin:0 auto}
+form{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--y);border-radius:20px;padding:clamp(20px,4vw,40px);margin-top:28px;display:grid;gap:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.req{color:#c99a00}
+input[type=text],input[type=email],input[type=tel],input[type=datetime-local],input[type=url],select,textarea{width:100%;min-height:48px;padding:11px 14px;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-shadow:0 0 0 3px rgba(245,196,0,.3)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop:hover,.drop.on{border-color:var(--y);background:rgba(245,196,0,.07)}
+.drop input{display:none}
+.files{list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:var(--mut)}
+.checks{display:flex;gap:10px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;margin:0;font-weight:600}
+.checks input{width:20px;height:20px;accent-color:#f5c400}
+.checks label:has(input:checked){border-color:var(--y);background:rgba(245,196,0,.14)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.err{color:#c0392b;font-size:14px;margin:6px 0 0;display:none}
+.submit{width:100%;font-size:17px;min-height:54px}
+.status{padding:14px 16px;border-radius:12px;display:none;font-weight:600}
+.status.ok{display:block;background:#e7f6ec;color:#1d6b38}.status.bad{display:block;background:#fdecea;color:#9b2c20}
+.whbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:20px}
+.whbar button{background:none;border:0;color:var(--ink);font:700 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<section class="band formband" id="book"><div class="fwrap">
+  <h2>Book a consultation</h2>
+  <p class="lead">Fill in the form below. Fields marked <span class="req">*</span> are required.</p>
+  <div class="whbar"><span id="whState">Webhook: not set</span><button type="button" id="whOpen">Set webhook URL</button></div>
+  <form id="f" novalidate>
+    <div><label for="full_name">Full name <span class="req">*</span></label><input type="text" id="full_name" name="full_name" required autocomplete="name"></div>
+    <div class="row">
+      <div><label for="email">Email address <span class="req">*</span></label><input type="email" id="email" name="email" required autocomplete="email"></div>
+      <div><label for="phone">Phone number <span class="req">*</span></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+    </div>
+    <div><label for="address">Address <span class="req">*</span></label><input type="text" id="address" name="address" required autocomplete="street-address"></div>
+    <div>
+      <span class="lbl">Case documents (attachment)</span>
+      <label class="drop" id="drop" for="case_documents"><input type="file" id="case_documents" name="case_documents" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">Click to upload or drag files here<br><small>PDF, Word, images or text</small></label>
+      <ul class="files" id="fileList"></ul>
+    </div>
+    <div class="row">
+      <div><label for="consultation_type">Preferred consultation type <span class="req">*</span></label><select id="consultation_type" name="consultation_type" required><option value="">Select type</option><option>Online</option><option>In person</option></select></div>
+      <div><label for="service_needed">Service needed <span class="req">*</span></label><select id="service_needed" name="service_needed" required><option value="">Select service</option><option>Criminal case</option><option>Murder case</option><option>Felony case</option><option>Property case</option></select></div>
+    </div>
+    <div>
+      <span class="lbl">How many lawyers do you need? <span class="req">*</span></span>
+      <div class="checks" id="lawyers">
+        <label><input type="checkbox" name="lawyers_needed" value="1">1</label><label><input type="checkbox" name="lawyers_needed" value="2">2</label><label><input type="checkbox" name="lawyers_needed" value="3">3</label><label><input type="checkbox" name="lawyers_needed" value="4">4</label><label><input type="checkbox" name="lawyers_needed" value="5">5</label>
+      </div>
+      <p class="err" id="lawErr">Please tick how many lawyers you need.</p>
+    </div>
+    <div class="row">
+      <div><label for="people_involved">How many people are involved? <span class="req">*</span></label><select id="people_involved" name="people_involved" required><option value="">Select range</option><option>2-5</option><option>6-10</option><option>11-15</option></select></div>
+      <div><label for="budget">Budget <span class="req">*</span></label><input type="text" id="budget" name="budget" required placeholder="e.g. £2,000"></div>
+    </div>
+    <div><label for="additional_info">Additional information</label><textarea id="additional_info" name="additional_info" placeholder="Anything else we should know about your case"></textarea></div>
+    <div><label for="appointment">Appointment date and time <span class="req">*</span></label><input type="datetime-local" id="appointment" name="appointment" required></div>
+    <div class="status" id="status" role="status"></div>
+    <button class="btn pri submit" type="submit" id="sendBtn">Submit consultation request</button>
+  </form>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#cfd8e6}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.foot h3{color:#fff;font-size:22px;margin-bottom:10px}
+.foot p{margin:4px 0}
+.foot .y{color:var(--y)}
+.small{font-size:13px;opacity:.75;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div><h3>STUG <span class="y">Legal Consult</span></h3><p>Trusted counsel for criminal, felony, murder and property matters.</p></div>
+    <div><h3>Contact</h3><p>Email: hello@stuglegal.com</p><p>Phone: +44 20 0000 0000</p><p>Office: 10 Example Street, London</p></div>
+    <div><h3>Hours</h3><p>Mon to Fri: 9am to 6pm</p><p>Sat: 10am to 2pm</p><p>Online consultations by appointment</p></div>
+  </div>
+  <p class="small">Contact details above are placeholders, replace them with the firm's real details. © <span id="yr"></span> STUG Legal Consult. Submitting this form does not create a lawyer-client relationship.</p>
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(5,12,24,.65);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:18px;border-top:6px solid var(--y);padding:28px;width:100%;max-width:520px}
+.box h3{font-size:26px;margin-bottom:8px}
+.box p{color:var(--mut);margin:0 0 16px;font-size:15px}
+.box .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.box .ghost{color:var(--ink)}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h3 id="mt">Webhook URL</h3>
+    <p>Paste your n8n Webhook node URL. Every form submission is sent there as a POST request with all fields and attached files.</p>
+    <label for="whInput">Webhook URL</label>
+    <input type="url" id="whInput" placeholder="https://your-n8n.app/webhook/stug-consultation">
+    <p class="err" id="whErr">Please enter a valid URL starting with https:// or http://</p>
+    <div class="act"><button class="btn ghost" type="button" id="whCancel">Cancel</button><button class="btn pri" type="button" id="whSave">Save</button></div>
+  </div>
+</div>
+
+<script>
+{
+// Optional: hard-code your n8n webhook URL here so visitors never see the setting.
+const DEFAULT_WEBHOOK = "";
+const KEY = "stug_webhook_url";
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+
+const store = {get(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
+try{const q=new URLSearchParams(location.search).get("webhook");if(q)store.set(q)}catch(e){}
+const getHook = () => DEFAULT_WEBHOOK || store.get() || memHook;
+let memHook = "";
+
+function showHook(){const h=getHook();$("whState").textContent=h?"Webhook: "+h.replace(/^https?:\/\//,"").slice(0,48)+(h.length>56?"…":""):"Webhook: not set";}
+showHook();
+
+const modal=$("modal");
+function openModal(){$("whInput").value=getHook();$("whErr").style.display="none";modal.classList.add("open");$("whInput").focus();}
+function closeModal(){modal.classList.remove("open");}
+$("whOpen").addEventListener("click",openModal);
+$("whCancel").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("whSave").addEventListener("click",()=>{
+  const v=$("whInput").value.trim();
+  if(!/^https?:\/\/\S+$/i.test(v)){$("whErr").style.display="block";return;}
+  memHook=v;store.set(v);showHook();closeModal();
+  if(pending){pending=false;$("f").requestSubmit();}
+});
+
+// lawyers: tick one number only
+const boxes=[...document.querySelectorAll('#lawyers input')];
+boxes.forEach(b=>b.addEventListener("change",()=>{if(b.checked)boxes.forEach(o=>{if(o!==b)o.checked=false});$("lawErr").style.display="none";}));
+
+// file upload list + drag and drop
+const fileIn=$("case_documents"),drop=$("drop");
+function listFiles(){$("fileList").innerHTML="";[...fileIn.files].forEach(f=>{const li=document.createElement("li");li.textContent="📎 "+f.name+" ("+Math.max(1,Math.round(f.size/1024))+" KB)";$("fileList").appendChild(li);});}
+fileIn.addEventListener("change",listFiles);
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));
+drop.addEventListener("drop",e=>{if(e.dataTransfer.files.length){fileIn.files=e.dataTransfer.files;listFiles();}});
+
+let pending=false;
+const form=$("f"),st=$("status"),btn=$("sendBtn");
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  st.className="status";
+  const law=boxes.find(b=>b.checked);
+  let ok=form.checkValidity();
+  $("lawErr").style.display=law?"none":"block";
+  if(!ok||!law){form.reportValidity();return;}
+  const hook=getHook();
+  if(!hook){pending=true;openModal();return;}
+
+  const fd=new FormData();
+  ["full_name","email","phone","address","consultation_type","service_needed","people_involved","budget","additional_info","appointment"].forEach(n=>fd.append(n,form.elements[n].value.trim()));
+  fd.append("lawyers_needed",law.value);
+  fd.append("submitted_at",new Date().toString());
+  [...fileIn.files].forEach((f,i)=>fd.append("case_documents_"+(i+1),f,f.name));
+
+  btn.disabled=true;btn.textContent="Sending…";
+  try{
+    const r=await fetch(hook,{method:"POST",body:fd});
+    if(!r.ok)throw new Error("Server replied "+r.status);
+    st.className="status ok";st.textContent="Thank you. Your consultation request has been received. We will contact you shortly to confirm your appointment.";
+    form.reset();boxes.forEach(b=>b.checked=false);$("fileList").innerHTML="";
+  }catch(err){
+    st.className="status bad";st.textContent="Sorry, your request could not be sent ("+err.message+"). Please check the webhook URL and that your n8n workflow is active, then try again.";
+  }finally{btn.disabled=false;btn.textContent="Submit consultation request";}
+});
+}
+</script>
+</body>
+</html>
