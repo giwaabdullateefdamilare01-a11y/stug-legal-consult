@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STUG Legal Consult</title>
-<meta name="claude:search" content="Law firm website for STUG Legal Consult with a homepage, practice areas and a consultation booking form. Visitors fill in their details, upload case documents, choose services and book an appointment. Deep navy, yellow and white design with a scales of justice illustration. The form sends submissions to an n8n webhook URL set in a settings panel.">
+<meta name="claude:search" content="Law firm website for STUG Legal Consult with a homepage, practice areas and a consultation booking form. Visitors fill in their details, upload case documents, choose services and book an appointment. Deep navy, yellow and white design with a scales of justice illustration. Submissions are sent to an n8n workflow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -155,16 +155,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
 .err{color:#c0392b;font-size:14px;margin:6px 0 0;display:none}
 .submit{width:100%;font-size:17px;min-height:54px}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:none}.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
 .status{padding:14px 16px;border-radius:12px;display:none;font-weight:600}
 .status.ok{display:block;background:#e7f6ec;color:#1d6b38}.status.bad{display:block;background:#fdecea;color:#9b2c20}
-.whbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:20px}
-.whbar button{background:none;border:0;color:var(--ink);font:700 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
 </style>
 <section class="band formband" id="book"><div class="fwrap">
   <h2>Book a consultation</h2>
   <p class="lead">Fill in the form below. Fields marked <span class="req">*</span> are required.</p>
-  <div class="whbar"><span id="whState">Webhook: not set</span><button type="button" id="whOpen">Set webhook URL</button></div>
-  <form id="f" novalidate>
+    <form id="f" novalidate>
     <div><label for="full_name">Full name <span class="req">*</span></label><input type="text" id="full_name" name="full_name" required autocomplete="name"></div>
     <div class="row">
       <div><label for="email">Email address <span class="req">*</span></label><input type="email" id="email" name="email" required autocomplete="email"></div>
@@ -193,6 +191,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
     </div>
     <div><label for="additional_info">Additional information</label><textarea id="additional_info" name="additional_info" placeholder="Anything else we should know about your case"></textarea></div>
     <div><label for="appointment">Appointment date and time <span class="req">*</span></label><input type="datetime-local" id="appointment" name="appointment" required></div>
+    <div class="prog" id="prog"><i id="bar"></i></div>
     <div class="status" id="status" role="status"></div>
     <button class="btn pri submit" type="submit" id="sendBtn">Submit consultation request</button>
   </form>
@@ -215,79 +214,41 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
   <p class="small">Contact details above are placeholders, replace them with the firm's real details. © <span id="yr"></span> STUG Legal Consult. Submitting this form does not create a lawyer-client relationship.</p>
 </div></footer>
 
-<style>
-.modal{position:fixed;inset:0;background:rgba(5,12,24,.65);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
-.modal.open{display:flex}
-.box{background:var(--bg);color:var(--ink);border-radius:18px;border-top:6px solid var(--y);padding:28px;width:100%;max-width:520px}
-.box h3{font-size:26px;margin-bottom:8px}
-.box p{color:var(--mut);margin:0 0 16px;font-size:15px}
-.box .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.box .ghost{color:var(--ink)}
-</style>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="box">
-    <h3 id="mt">Webhook URL</h3>
-    <p>Paste your n8n Webhook node URL. Every form submission is sent there as a POST request with all fields and attached files.</p>
-    <label for="whInput">Webhook URL</label>
-    <input type="url" id="whInput" placeholder="https://your-n8n.app/webhook/stug-consultation">
-    <p class="err" id="whErr">Please enter a valid URL starting with https:// or http://</p>
-    <div class="act"><button class="btn ghost" type="button" id="whCancel">Cancel</button><button class="btn pri" type="button" id="whSave">Save</button></div>
-  </div>
-</div>
-
 <script>
 {
-// Optional: hard-code your n8n webhook URL here so visitors never see the setting.
-const DEFAULT_WEBHOOK = "";
-const KEY = "stug_webhook_url";
+const WEBHOOK_URL = "https://bodalateef.app.n8n.cloud/webhook-test/9335e1ad-95ea-42a1-9e5e-822171360f38";
 const $ = id => document.getElementById(id);
 $("yr").textContent = new Date().getFullYear();
 
-const store = {get(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
-try{const q=new URLSearchParams(location.search).get("webhook");if(q)store.set(q)}catch(e){}
-const getHook = () => DEFAULT_WEBHOOK || store.get() || memHook;
-let memHook = "";
-
-function showHook(){const h=getHook();$("whState").textContent=h?"Webhook: "+h.replace(/^https?:\/\//,"").slice(0,48)+(h.length>56?"…":""):"Webhook: not set";}
-showHook();
-
-const modal=$("modal");
-function openModal(){$("whInput").value=getHook();$("whErr").style.display="none";modal.classList.add("open");$("whInput").focus();}
-function closeModal(){modal.classList.remove("open");}
-$("whOpen").addEventListener("click",openModal);
-$("whCancel").addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-$("whSave").addEventListener("click",()=>{
-  const v=$("whInput").value.trim();
-  if(!/^https?:\/\/\S+$/i.test(v)){$("whErr").style.display="block";return;}
-  memHook=v;store.set(v);showHook();closeModal();
-  if(pending){pending=false;$("f").requestSubmit();}
-});
-
-// lawyers: tick one number only
 const boxes=[...document.querySelectorAll('#lawyers input')];
 boxes.forEach(b=>b.addEventListener("change",()=>{if(b.checked)boxes.forEach(o=>{if(o!==b)o.checked=false});$("lawErr").style.display="none";}));
 
-// file upload list + drag and drop
 const fileIn=$("case_documents"),drop=$("drop");
-function listFiles(){$("fileList").innerHTML="";[...fileIn.files].forEach(f=>{const li=document.createElement("li");li.textContent="📎 "+f.name+" ("+Math.max(1,Math.round(f.size/1024))+" KB)";$("fileList").appendChild(li);});}
+function listFiles(){$("fileList").innerHTML="";[...fileIn.files].forEach(f=>{const li=document.createElement("li");li.textContent=f.name+" ("+Math.max(1,Math.round(f.size/1024))+" KB)";$("fileList").appendChild(li);});}
 fileIn.addEventListener("change",listFiles);
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));
 drop.addEventListener("drop",e=>{if(e.dataTransfer.files.length){fileIn.files=e.dataTransfer.files;listFiles();}});
 
-let pending=false;
-const form=$("f"),st=$("status"),btn=$("sendBtn");
-form.addEventListener("submit",async e=>{
+const MAX_MB=10;
+const form=$("f"),st=$("status"),btn=$("sendBtn"),prog=$("prog"),bar=$("bar");
+
+function done(ok,msg){
+  prog.style.display="none";bar.style.width="0";
+  btn.disabled=false;btn.textContent="Submit consultation request";
+  st.className="status "+(ok?"ok":"bad");st.textContent=msg;
+  if(ok){form.reset();boxes.forEach(b=>b.checked=false);$("fileList").innerHTML="";}
+  st.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+form.addEventListener("submit",e=>{
   e.preventDefault();
   st.className="status";
   const law=boxes.find(b=>b.checked);
-  let ok=form.checkValidity();
   $("lawErr").style.display=law?"none":"block";
-  if(!ok||!law){form.reportValidity();return;}
-  const hook=getHook();
-  if(!hook){pending=true;openModal();return;}
+  if(!form.checkValidity()||!law){form.reportValidity();return;}
+  const total=[...fileIn.files].reduce((a,f)=>a+f.size,0);
+  if(total>MAX_MB*1048576){done(false,"Your files add up to more than "+MAX_MB+" MB. Please attach smaller files.");return;}
 
   const fd=new FormData();
   ["full_name","email","phone","address","consultation_type","service_needed","people_involved","budget","additional_info","appointment"].forEach(n=>fd.append(n,form.elements[n].value.trim()));
@@ -296,15 +257,25 @@ form.addEventListener("submit",async e=>{
   [...fileIn.files].forEach((f,i)=>fd.append("case_documents_"+(i+1),f,f.name));
 
   btn.disabled=true;btn.textContent="Sending…";
-  try{
-    const r=await fetch(hook,{method:"POST",body:fd});
-    if(!r.ok)throw new Error("Server replied "+r.status);
-    st.className="status ok";st.textContent="Thank you. Your consultation request has been received. We will contact you shortly to confirm your appointment.";
-    form.reset();boxes.forEach(b=>b.checked=false);$("fileList").innerHTML="";
-  }catch(err){
-    st.className="status bad";st.textContent="Sorry, your request could not be sent ("+err.message+"). Please check the webhook URL and that your n8n workflow is active, then try again.";
-  }finally{btn.disabled=false;btn.textContent="Submit consultation request";}
-});
+  prog.style.display="block";bar.style.width="5%";
+
+  let finished=false;
+  const finish=(ok,msg)=>{if(!finished){finished=true;done(ok,msg);}};
+  const OK="Thank you. Your consultation request has been received. We will contact you shortly to confirm your appointment.";
+
+  const x=new XMLHttpRequest();
+  x.open("POST",WEBHOOK_URL);
+  x.timeout=30000;
+  x.upload.onprogress=ev=>{if(ev.lengthComputable)bar.style.width=Math.max(5,Math.round(ev.loaded/ev.total*95))+"%";};
+  // once every byte has reached n8n, confirm straight away instead of waiting for the workflow
+  x.upload.onload=()=>{bar.style.width="100%";setTimeout(()=>finish(true,OK),300);};
+  x.onload=()=>{if(x.status>=200&&x.status<300)finish(true,OK);else finish(false,"Sorry, something went wrong on our side (error "+x.status+"). Please try again in a moment.");};
+  x.onerror=()=>finish(false,"Sorry, your request could not be sent. Please check your internet connection and try again.");
+  x.ontimeout=()=>finish(false,"This is taking longer than expected. Please try again in a moment.");
+  x.send(fd);
+}
+
+);
 }
 </script>
 </body>
