@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STUG Legal Consult</title>
-<meta name="claude:search" content="Law firm website for STUG Legal Consult with a homepage, practice areas and a consultation booking form. Visitors fill in their details, upload case documents, choose services and book an appointment. Deep navy, yellow and white design with a scales of justice illustration. Submissions are sent to an n8n workflow.">
+<meta name="claude:search" content="Law firm website for STUG Legal Consult with a homepage, practice areas and a consultation booking form. Visitors fill in their details, upload case documents, choose services and book an appointment. Deep navy, yellow and white design with a scales of justice illustration. Shows a weekly consultation schedule by case type and guides visitors to book the right day. Submissions are sent to an n8n workflow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ h2{font-size:clamp(30px,4vw,44px)}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5c400"/><path d="M20 9v20M12 29h16M11 14h18" stroke="#0d1b2e" stroke-width="2.4" stroke-linecap="round"/><path d="M11 14l-4 8h8zM29 14l-4 8h8z" fill="#0d1b2e"/></svg><span>STUG <b>Legal Consult</b></span></a>
-  <div class="links"><a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a><a class="btn pri" href="#book">Book a consultation</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#schedule">Schedule</a><a href="#process">How it works</a><a href="#contact">Contact</a><a class="btn pri" href="#book">Book a consultation</a></div>
 </div></nav>
 
 <style>
@@ -118,6 +118,29 @@ h2{font-size:clamp(30px,4vw,44px)}
 </div></section>
 
 <style>
+.sched{background:var(--navy);color:#fff}
+.sched .lead{color:#cfd8e6}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:32px}
+.day{background:#132542;border:1px solid rgba(245,196,0,.3);border-radius:18px;padding:22px 22px 20px}
+.day .dn{font:400 30px "DM Serif Display",serif;color:var(--y);margin:0}
+.day .sv{font-weight:800;font-size:18px;margin:6px 0 4px}
+.day .hr{color:#cfd8e6;font-size:15px;margin:0}
+.day .bk{display:inline-block;margin-top:14px;color:var(--y);font-weight:700;text-decoration:none;border-bottom:2px solid var(--y)}
+.closed{margin-top:18px;color:#cfd8e6;font-size:15px}
+</style>
+<section class="band sched" id="schedule"><div class="wrap">
+  <h2>Consultation schedule</h2>
+  <p class="lead">Each type of case has its own consultation day. Please book on the day that matches your case. All times are Lagos time (WAT).</p>
+  <div class="days">
+    <div class="day"><p class="dn">Monday</p><p class="sv">Criminal cases</p><p class="hr">9:00 AM to 5:00 PM</p><a class="bk" href="#book" data-svc="Criminal case">Book a Monday</a></div>
+    <div class="day"><p class="dn">Tuesday</p><p class="sv">Felony cases</p><p class="hr">9:00 AM to 5:00 PM</p><a class="bk" href="#book" data-svc="Felony case">Book a Tuesday</a></div>
+    <div class="day"><p class="dn">Wednesday</p><p class="sv">Murder cases</p><p class="hr">9:00 AM to 5:00 PM</p><a class="bk" href="#book" data-svc="Murder case">Book a Wednesday</a></div>
+    <div class="day"><p class="dn">Thursday</p><p class="sv">Property cases</p><p class="hr">9:00 AM to 5:00 PM</p><a class="bk" href="#book" data-svc="Property case">Book a Thursday</a></div>
+  </div>
+  <p class="closed">Each consultation lasts 1 hour, so the last start time is 4:00 PM. We do not hold consultations on Fridays, Saturdays or Sundays.</p>
+</div></section>
+
+<style>
 .proc{background:var(--y);color:var(--navy)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:32px}
 .step h3{font-size:24px;margin-bottom:6px}
@@ -141,7 +164,7 @@ form{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
 .req{color:#c99a00}
-input[type=text],input[type=email],input[type=tel],input[type=datetime-local],input[type=url],select,textarea{width:100%;min-height:48px;padding:11px 14px;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+input[type=text],input[type=email],input[type=tel],input[type=datetime-local],input[type=date],input[type=url],select,textarea{width:100%;min-height:48px;padding:11px 14px;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-shadow:0 0 0 3px rgba(245,196,0,.3)}
 .drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
@@ -153,6 +176,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
 .checks input{width:20px;height:20px;accent-color:#f5c400}
 .checks label:has(input:checked){border-color:var(--y);background:rgba(245,196,0,.14)}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.dayhint{background:rgba(245,196,0,.16);border-left:5px solid var(--y);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.dayhint b{font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.chips button.on{background:var(--y);border-color:var(--y);color:var(--navy)}
+select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
 .err{color:#c0392b;font-size:14px;margin:6px 0 0;display:none}
 .submit{width:100%;font-size:17px;min-height:54px}
 .prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:none}.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
@@ -190,7 +219,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
       <div><label for="budget">Budget <span class="req">*</span></label><input type="text" id="budget" name="budget" required placeholder="e.g. £2,000"></div>
     </div>
     <div><label for="additional_info">Additional information</label><textarea id="additional_info" name="additional_info" placeholder="Anything else we should know about your case"></textarea></div>
-    <div><label for="appointment">Appointment date and time <span class="req">*</span></label><input type="datetime-local" id="appointment" name="appointment" required></div>
+    <div>
+      <span class="lbl">Appointment date and time <span class="req">*</span></span>
+      <div class="dayhint" id="dayHint">Choose the service you need above to see which day we handle it.</div>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <div><label for="appt_date">Date</label><input type="date" id="appt_date" required disabled></div>
+        <div><label for="appt_time">Time (Lagos time)</label><select id="appt_time" required disabled><option value="">Select time</option></select></div>
+      </div>
+      <input type="hidden" id="appointment" name="appointment">
+      <p class="err" id="apptErr"></p>
+    </div>
     <div class="prog" id="prog"><i id="bar"></i></div>
     <div class="status" id="status" role="status"></div>
     <button class="btn pri submit" type="submit" id="sendBtn">Submit consultation request</button>
@@ -209,7 +248,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none;box-s
   <div class="fgrid">
     <div><h3>STUG <span class="y">Legal Consult</span></h3><p>Trusted counsel for criminal, felony, murder and property matters.</p></div>
     <div><h3>Contact</h3><p>Email: hello@stuglegal.com</p><p>Phone: +44 20 0000 0000</p><p>Office: 10 Example Street, London</p></div>
-    <div><h3>Hours</h3><p>Mon to Fri: 9am to 6pm</p><p>Sat: 10am to 2pm</p><p>Online consultations by appointment</p></div>
+    <div><h3>Hours</h3><p>Mon: Criminal · Tue: Felony</p><p>Wed: Murder · Thu: Property</p><p>9:00 AM to 5:00 PM (Lagos time)</p></div>
   </div>
   <p class="small">Contact details above are placeholders, replace them with the firm's real details. © <span id="yr"></span> STUG Legal Consult. Submitting this form does not create a lawyer-client relationship.</p>
 </div></footer>
@@ -221,6 +260,32 @@ const $ = id => document.getElementById(id);
 $("yr").textContent = new Date().getFullYear();
 
 const boxes=[...document.querySelectorAll('#lawyers input')];
+const SCHED={"Criminal case":{d:1,n:"Monday"},"Felony case":{d:2,n:"Tuesday"},"Murder case":{d:3,n:"Wednesday"},"Property case":{d:4,n:"Thursday"}};
+const svc=$("service_needed"),dIn=$("appt_date"),tIn=$("appt_time"),hint=$("dayHint"),chips=$("chips"),aErr=$("apptErr");
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pretty=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+for(let h=9;h<=16;h++){const o=document.createElement("option");o.value=pad(h)+":00";o.textContent=(h>12?h-12:h)+":00 "+(h<12?"AM":"PM");tIn.appendChild(o);}
+function nextDates(wd,count){const out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);while(out.length<count){if(d.getDay()===wd)out.push(new Date(d));d.setDate(d.getDate()+1);}return out;}
+function showErr(m){aErr.textContent=m;aErr.style.display=m?"block":"none";}
+function onService(){
+  const r=SCHED[svc.value];chips.innerHTML="";showErr("");
+  if(!r){hint.textContent="Choose the service you need above to see which day we handle it.";dIn.disabled=tIn.disabled=true;return;}
+  hint.innerHTML="";const b=document.createElement("b");b.textContent=svc.value+" consultations hold on "+r.n+"s only,";hint.append(b," from 9:00 AM to 5:00 PM (Lagos time). Pick one of the next "+r.n+"s below, or choose a date.");
+  dIn.disabled=tIn.disabled=false;dIn.min=ymd(nextDates(r.d,1)[0]);
+  nextDates(r.d,4).forEach(d=>{const c=document.createElement("button");c.type="button";c.textContent=pretty(d);c.dataset.v=ymd(d);c.addEventListener("click",()=>{dIn.value=c.dataset.v;checkDate();});chips.appendChild(c);});
+  if(dIn.value)checkDate();
+}
+function checkDate(){
+  const r=SCHED[svc.value];[...chips.children].forEach(c=>c.classList.toggle("on",c.dataset.v===dIn.value));
+  if(!r||!dIn.value){showErr("");return true;}
+  const d=new Date(dIn.value+"T12:00");
+  if(d.getDay()!==r.d){showErr("That date is a "+d.toLocaleDateString("en-GB",{weekday:"long"})+". "+svc.value+" consultations are on "+r.n+"s only. Please pick a "+r.n+".");return false;}
+  showErr("");return true;
+}
+svc.addEventListener("change",onService);dIn.addEventListener("change",checkDate);
+document.querySelectorAll(".bk[data-svc]").forEach(a=>a.addEventListener("click",()=>{svc.value=a.dataset.svc;onService();}));
+
 boxes.forEach(b=>b.addEventListener("change",()=>{if(b.checked)boxes.forEach(o=>{if(o!==b)o.checked=false});$("lawErr").style.display="none";}));
 
 const fileIn=$("case_documents"),drop=$("drop");
@@ -237,7 +302,7 @@ function done(ok,msg){
   prog.style.display="none";bar.style.width="0";
   btn.disabled=false;btn.textContent="Submit consultation request";
   st.className="status "+(ok?"ok":"bad");st.textContent=msg;
-  if(ok){form.reset();boxes.forEach(b=>b.checked=false);$("fileList").innerHTML="";}
+  if(ok){form.reset();boxes.forEach(b=>b.checked=false);$("fileList").innerHTML="";onService();}
   st.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
@@ -247,6 +312,9 @@ form.addEventListener("submit",e=>{
   const law=boxes.find(b=>b.checked);
   $("lawErr").style.display=law?"none":"block";
   if(!form.checkValidity()||!law){form.reportValidity();return;}
+  if(!checkDate()){dIn.focus();return;}
+  if(!dIn.value||!tIn.value){showErr("Please choose a date and a time.");return;}
+  $("appointment").value=dIn.value+"T"+tIn.value;
   const total=[...fileIn.files].reduce((a,f)=>a+f.size,0);
   if(total>MAX_MB*1048576){done(false,"Your files add up to more than "+MAX_MB+" MB. Please attach smaller files.");return;}
 
