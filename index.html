@@ -333,12 +333,27 @@ form.addEventListener("submit",e=>{
 
   const x=new XMLHttpRequest();
   x.open("POST",WEBHOOK_URL);
-  x.timeout=30000;
+  x.timeout=45000;
   x.upload.onprogress=ev=>{if(ev.lengthComputable)bar.style.width=Math.max(5,Math.round(ev.loaded/ev.total*95))+"%";};
-  // once every byte has reached n8n, confirm straight away instead of waiting for the workflow
-  x.upload.onload=()=>{bar.style.width="100%";setTimeout(()=>finish(true,OK),300);};
-  x.onload=()=>{if(x.status>=200&&x.status<300)finish(true,OK);else finish(false,"Sorry, something went wrong on our side (error "+x.status+"). Please try again in a moment.");};
-  x.onerror=()=>finish(false,"Sorry, your request could not be sent. Please check your internet connection and try again.");
+  x.upload.onload=()=>{bar.style.width="100%";btn.textContent="Checking availability…";};
+  x.onload=()=>{
+    if(x.status<200||x.status>=300){finish(false,"Sorry, something went wrong on our side (error "+x.status+"). Please try again in a moment.");return;}
+    let r=null;try{r=JSON.parse(x.responseText);}catch(e){}
+    if(Array.isArray(r))r=r[0];
+    if(!r||typeof r.available==="undefined"){finish(true,OK);return;}
+    if(r.available===true||r.available==="true"){
+      finish(true,"Your "+(r.service_needed||"consultation").toLowerCase()+" consultation is booked for "+r.appt_pretty+" (Lagos time). A confirmation email is on its way to "+r.email+".");
+    }else{
+      finished=true;
+      prog.style.display="none";bar.style.width="0";
+      btn.disabled=false;btn.textContent="Submit consultation request";
+      st.className="status bad";
+      st.textContent="Sorry, "+(r.appt_pretty?r.appt_pretty+" ":"that time ")+"is not available. "+(r.reason_text||"")+" Please choose another time and submit again.";
+      showErr("Please choose another date or time.");
+      st.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  };
+  x.onerror=()=>finish(false,"Sorry, your request could not be sent. Please try again in a moment.");
   x.ontimeout=()=>finish(false,"This is taking longer than expected. Please try again in a moment.");
   x.send(fd);
 }
