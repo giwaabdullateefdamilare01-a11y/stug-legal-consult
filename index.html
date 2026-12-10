@@ -334,8 +334,7 @@ form.addEventListener("submit",e=>{
   const x=new XMLHttpRequest();
   x.open("POST",WEBHOOK_URL);
   x.timeout=45000;
-  x.upload.onprogress=ev=>{if(ev.lengthComputable)bar.style.width=Math.max(5,Math.round(ev.loaded/ev.total*95))+"%";};
-  x.upload.onload=()=>{bar.style.width="100%";btn.textContent="Checking availability…";};
+  btn.textContent="Checking availability…";bar.style.width="70%";
   x.onload=()=>{
     if(x.status<200||x.status>=300){finish(false,"Sorry, something went wrong on our side (error "+x.status+"). Please try again in a moment.");return;}
     let r=null;try{r=JSON.parse(x.responseText);}catch(e){}
